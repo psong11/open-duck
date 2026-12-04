@@ -28,9 +28,9 @@ HOW TILT IS DEFINED
 
     TARE HER IN THE INIT CROUCH, WITH TORQUE ON:
 
-        python slew_to_init.py       # moves to the crouch, exits still holding
+        python hwi_init_check.py --kp 16   # crouch, exits still holding
         python fall_check.py --tare  # then this
-        python slew_to_init.py --release
+        python hwi_init_check.py --release
 
     A limp duck slumped on the bench is a different torso angle entirely --
     measured on 2026-09-02: hips 50 deg off init, knees 22 deg off. Taring

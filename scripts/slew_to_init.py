@@ -77,6 +77,15 @@ if a.release:
     raise SystemExit(0)
 
 cfg = json.loads(pathlib.Path(a.config).read_text())
+
+# This script talks to pypot directly and predates joints_directions. On a duck
+# with mirrored joints it would command the hips BACKWARDS into a stall -- the
+# exact brownout of Aug 2026. Refuse rather than guess; the patched path is
+# ~/Open_Duck_Mini_Runtime/scripts/hwi_init_check.py.
+_mirrored = {k: v for k, v in cfg.get("joints_directions", {}).items() if float(v) != 1.0}
+if _mirrored and not a.release:
+    raise SystemExit("REFUSING: mirrored joints %s. This script ignores direction. "
+                     "Use hwi_init_check.py instead." % _mirrored)
 offsets = cfg["joints_offsets" if "joints_offsets" in cfg else "joints_offset"]
 
 

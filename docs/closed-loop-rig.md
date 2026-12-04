@@ -168,9 +168,9 @@ A missing tare means the walk behaves exactly as it did before.
 
 The tare must be taken with the servos **holding the init crouch**:
 
-    python slew_to_init.py           # moves there, exits STILL HOLDING
+    python hwi_init_check.py --kp 16   # moves there, exits STILL HOLDING
     python fall_check.py --tare      # only touches the I2C IMU, not the bus
-    python slew_to_init.py --release
+    python hwi_init_check.py --release
 
 A limp duck slumped on the bench sits at a different torso angle entirely.
 The first tare (2026-09-02) caught exactly that mistake -- all 14 servos

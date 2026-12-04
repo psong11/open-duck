@@ -46,7 +46,7 @@ REQUIRES A TARE
     -- measured: hips 50 deg off init, knees 22 deg off -- and taring that
     pose bakes the error into every later reading.
 
-        python slew_to_init.py           # torque on, holds the crouch
+        python hwi_init_check.py --kp 16   # torque on, holds the crouch
         python fall_check.py --tare      # then, once
 
 ENV
