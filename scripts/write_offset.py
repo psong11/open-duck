@@ -77,3 +77,8 @@ for mid, deg in writes:
     print(f"  after  : offset={after_off:<8.1f} position={after_pos:+8.2f}"
           f"   shift {shift:+.1f} deg")
     print(f"  verify : {'OK — landed in EEPROM' if ok else '*** WRITE DID NOT LAND ***'}\n")
+
+print('*** POWER-CYCLE THE DUCK BEFORE ANY TORQUE. ***\n'
+      'The servo REPORTS with the new offset immediately but keeps STEERING with\n'
+      'the old one until it reboots (2026-12-03: left hip pitch drove itself 48 deg\n'
+      'into its stop at torque-on with goal == present; a power cycle fixed it).')
